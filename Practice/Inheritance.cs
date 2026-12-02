@@ -114,6 +114,64 @@ public static class Inheritance
             return Width * Height;
         }
     }
+
+    public class Material(string title)
+    {
+        public string Title { get; set; } = title;
+
+        public virtual void Display()
+        {
+            Console.WriteLine(Title);
+        }
+    }
+
+    public class Book(string title, string author) : Material(title)
+    {
+        public string Author { get; set; } = author;
+        
+        public override void Display()
+        {
+            Console.WriteLine($"{Title} — {Author}"); // Compose Key 🙌
+        }
+    }
+
+    public class Video(string title, double duration) : Material(title)
+    {
+        public double Duration { get; set; } = duration;
+
+        public override void Display()
+        {
+            Console.WriteLine($"{Title} — {Duration}"); // here too
+        }
+    }
+
+    public class Product()
+    {
+        public virtual decimal GetPrice()
+        {
+            return 0m;
+        }
+    }
+
+    public class DigitalProduct(decimal price) : Product
+    {
+        public decimal Price { get; } = price;
+
+        public override decimal GetPrice()
+        {
+            return Price;
+        }
+    }
+
+    public class PhysicalProduct(decimal price, decimal shippingCost) : DigitalProduct(price)
+    {
+        public decimal ShippingCost { get; } = shippingCost;
+
+        public override decimal GetPrice()
+        {
+            return base.GetPrice() + ShippingCost;
+        }
+    }
     
     public static void Run()
     {
@@ -147,8 +205,28 @@ public static class Inheritance
         double shapeArea = shapes[0].GetArea();
         for (int i = 1; i < shapes.Length; i++)
         {
-            if (shapes[i].GetArea() is var newArea && newArea > shapeArea) { shapeArea = newArea; }
+            if (shapes[i].GetArea() is var newArea && newArea > shapeArea)
+            {
+                shapeArea = newArea;
+                shapeName = shapes[i].GetType().Name;
+            }
         }
         Console.WriteLine($"Самая большая площадь: {shapeName}, {shapeArea}");
+        
+        // 5
+        Material[] materials = [new Material("What is it?"), new Book("Mechanics", "Savelev I."), new Video("FastAPI course", 50)];
+        foreach (var material in materials)
+        {
+            material.Display();
+        }
+        
+        // 6
+        Product[] products = [new Product(), new DigitalProduct(100m), new PhysicalProduct(500m, 1.111m)];
+        decimal productsSum = 0m;
+        foreach (var product in products)
+        {
+            productsSum+=product.GetPrice();
+        }
+        Console.WriteLine($"Сумма всех товаров — {productsSum}");
     }
 }
