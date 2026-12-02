@@ -1,3 +1,5 @@
+using System.Reflection.Metadata;
+
 namespace Practice;
 
 public static class Inheritance
@@ -86,6 +88,32 @@ public static class Inheritance
             return HoursWorked * HourlyRate;
         }
     }
+
+    public abstract class Shape
+    {
+        public abstract double GetArea();
+    }
+
+    public class Circle(double radius) : Shape
+    {
+        public double Radius { get; set; } = radius;
+
+        public override double GetArea()
+        {
+            return Math.PI * Radius * Radius;
+        }
+    }
+
+    public class Rectangle(double width, double height) : Shape
+    {
+        public double Width { get; set; } = width;
+        public double Height { get; set; } = height;
+
+        public override double GetArea()
+        {
+            return Width * Height;
+        }
+    }
     
     public static void Run()
     {
@@ -112,5 +140,15 @@ public static class Inheritance
             salarySum += employee.GetSalary();
         }
         Console.WriteLine($"Компания тратит на сотрудников {salarySum}");
+        
+        // 4
+        Shape[] shapes = [new Circle(5), new Rectangle(5, 5)];
+        string shapeName = shapes[0].GetType().Name;
+        double shapeArea = shapes[0].GetArea();
+        for (int i = 1; i < shapes.Length; i++)
+        {
+            if (shapes[i].GetArea() is var newArea && newArea > shapeArea) { shapeArea = newArea; }
+        }
+        Console.WriteLine($"Самая большая площадь: {shapeName}, {shapeArea}");
     }
 }
