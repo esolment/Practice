@@ -22,7 +22,11 @@ Practice.AssemblyLine.Run(interactive: false);
 // 6. Наследования
 Console.WriteLine("\n6. Наследования");
 Practice.Inheritance.Run();
-Practice.InheritLab.Run();
+Practice.InheritLab.Run(interactive: false);
+
+// 7. Инкапсуляция
+Console.WriteLine("\n7. Инкапсуляция");
+Practice.Encapsulation.Run();
 
 // (C) Walter Kerrigan. All right reserved.
 // Ни один ИИ не писал этот код.
