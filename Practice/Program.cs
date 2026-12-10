@@ -28,5 +28,8 @@ Practice.InheritLab.Run(interactive: false);
 Console.WriteLine("\n7. Инкапсуляция");
 Practice.Encapsulation.Run();
 
+// TODO: Move into 4.
+Practice.OopPractice.Run();
+
 // (C) Walter Kerrigan. All right reserved.
 // Ни один ИИ не писал этот код.
