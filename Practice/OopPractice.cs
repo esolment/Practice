@@ -128,20 +128,26 @@ static public class OopPractice
         public string Name { get; } = name;
         public decimal Price { get; } = price;
 
-        public void Play()
+        public virtual void Play()
         {
-            Console.WriteLine(" ");
+            Console.WriteLine("Pass");
         }
     }
 
     public class Car(string name, decimal price) : Toy(name, price)
     {
-        
+        public override void Play()
+        {
+            Console.WriteLine("Врум!");
+        }
     }
 
     public class Doll(string name, decimal price) : Toy(name, price)
     {
-        
+        public override void Play()
+        {
+            Console.WriteLine("Привет, я твоя новая кукла!");
+        }
     }
     
     static public void Run()
@@ -178,6 +184,10 @@ static public class OopPractice
         }
         
         // 4
-
+        Toy[] toys = [new Toy("Dr. Who", 999m), new Car("Hot Wheels", 599m), new Doll("Barbie", 129m)];
+        foreach (Toy toy in toys)
+        {
+            toy.Play();
+        }
     }
 }

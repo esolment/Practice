@@ -130,6 +130,8 @@ object
 
 ---
 
+TODO: Remove it from README.md
+
 Задача 1. Зверята
 Создайте класс
 Создайте класс Animal с полями name (имя) и age (возраст).
