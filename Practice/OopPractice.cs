@@ -183,9 +183,9 @@ static public class OopPractice
             animal.Speak();
         }
         
-        // 4
+        // 5
         Toy[] toys = [new Toy("Dr. Who", 999m), new Car("Hot Wheels", 599m), new Doll("Barbie", 129m)];
-        foreach (Toy toy in toys)
+        foreach (var toy in toys)
         {
             toy.Play();
         }
