@@ -13,6 +13,7 @@ Practice.LoopsAndArrays.Run(interactive: false);
 // 4. ООП
 Console.WriteLine("\n4. ООП");
 Practice.Oop.Run();
+Practice.OopPractice.Run();
 
 // 5. Конструкторы
 Console.WriteLine("\n5. Конструкторы");
@@ -28,8 +29,13 @@ Practice.InheritLab.Run(interactive: false);
 Console.WriteLine("\n7. Инкапсуляция");
 Practice.Encapsulation.Run();
 
-// TODO: Move into 4.
-Practice.OopPractice.Run();
+// 8. Абстракция
+Console.WriteLine("\n8. Абстракция");
+Practice.Abstraction.Run();
+
+// 9. Интерфейсы
+Console.WriteLine("\n9. Интерфейсы");
+Practice.Interfaces.Run();
 
 // (C) Walter Kerrigan. All right reserved.
 // Ни один ИИ не писал этот код.
